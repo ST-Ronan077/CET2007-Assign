@@ -1,18 +1,42 @@
-﻿using IoTDeviceMonitor;
-
-List<Device> devices = new()
+﻿while (true)
 {
-    new Device("D001", "Sensor A", "192.168.1.10", DeviceStatus.Online),
-    new Device("D002", "Sensor B", "192.168.1.11", DeviceStatus.Offline),
-    new Device("D003", "Sensor C", "192.168.1.12", DeviceStatus.Maintenance)
-};
+    Console.WriteLine();
+    Console.WriteLine("=== IoT Device Monitor ===");
+    Console.WriteLine("1. Add device");
+    Console.WriteLine("2. View devices");
+    Console.WriteLine("3. Update status");
+    Console.WriteLine("4. Search devices");
+    Console.WriteLine("5. Sort devices");
+    Console.WriteLine("6. Export report");
+    Console.WriteLine("0. Exit");
+    Console.Write("Choose an option: ");
 
-string reportPath = Path.Combine(
-    Environment.CurrentDirectory,
-    $"device-health-{Guid.NewGuid():N}.csv");
+    string? choice = Console.ReadLine();
 
-DeviceReportExporter exporter = new();
-exporter.Export(reportPath, devices);
-
-Console.WriteLine("CSV report created successfully.");
-Console.WriteLine($"File location: {reportPath}");
+    switch (choice)
+    {
+        case "1":
+            Console.WriteLine("Add device selected.");
+            break;
+        case "2":
+            Console.WriteLine("View devices selected.");
+            break;
+        case "3":
+            Console.WriteLine("Update status selected.");
+            break;
+        case "4":
+            Console.WriteLine("Search selected.");
+            break;
+        case "5":
+            Console.WriteLine("Sort selected.");
+            break;
+        case "6":
+            Console.WriteLine("Export report selected.");
+            break;
+        case "0":
+            return;
+        default:
+            Console.WriteLine("Invalid option.");
+            break;
+    }
+}
