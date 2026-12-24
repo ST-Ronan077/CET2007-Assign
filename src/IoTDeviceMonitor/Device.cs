@@ -7,7 +7,8 @@ public class Device
     public string IpAddress { get; }
     public DeviceStatus Status { get; private set; }
 
-    public Device(string id, string name, string ipAddress)
+    public Device(string id, string name, string ipAddress,
+     DeviceStatus status = DeviceStatus.Offline)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
@@ -16,9 +17,9 @@ public class Device
         Id = id.Trim();
         Name = name.Trim();
         IpAddress = ipAddress.Trim();
-        Status = DeviceStatus.Offline;
-    }
 
+        UpdateStatus(status);
+    }
     public void UpdateStatus(DeviceStatus status)
     {
         if (!Enum.IsDefined(status))
