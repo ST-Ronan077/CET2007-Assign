@@ -61,7 +61,42 @@ while (true)
 
             break;
         case "3":
-            Console.WriteLine("Update status selected.");
+            Console.Write("Enter device ID: ");
+            string deviceId = Console.ReadLine() ?? string.Empty;
+
+            Device? foundDevice = manager.Devices.FirstOrDefault(
+                device => device.Id.Equals(
+                    deviceId.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (foundDevice is null)
+            {
+                Console.WriteLine("Device not found.");
+                break;
+            }
+
+            Console.WriteLine("1. Online");
+            Console.WriteLine("2. Offline");
+            Console.WriteLine("3. Maintenance");
+            Console.Write("Choose status: ");
+
+            string? statusChoice = Console.ReadLine();
+
+            switch (statusChoice)
+            {
+                case "1":
+                    foundDevice.UpdateStatus(DeviceStatus.Online);
+                    break;
+                case "2":
+                    foundDevice.UpdateStatus(DeviceStatus.Offline);
+                    break;
+                case "3":
+                    foundDevice.UpdateStatus(DeviceStatus.Maintenance);
+                    break;
+                default:
+                    Console.WriteLine("Invalid status.");
+                    break;
+            }
+
             break;
         case "4":
             Console.WriteLine("Search selected.");
