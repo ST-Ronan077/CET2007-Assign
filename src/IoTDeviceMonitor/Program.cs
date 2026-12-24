@@ -1,4 +1,8 @@
-﻿while (true)
+﻿using IoTDeviceMonitor;
+
+DeviceManager manager = new();
+
+while (true)
 {
     Console.WriteLine();
     Console.WriteLine("=== IoT Device Monitor ===");
@@ -16,7 +20,30 @@
     switch (choice)
     {
         case "1":
-            Console.WriteLine("Add device selected.");
+            Console.Write("Device ID: ");
+            string id = Console.ReadLine() ?? string.Empty;
+
+            Console.Write("Device name: ");
+            string name = Console.ReadLine() ?? string.Empty;
+
+            Console.Write("IP address: ");
+            string ipAddress = Console.ReadLine() ?? string.Empty;
+
+            try
+            {
+                Device device = new(id, name, ipAddress);
+
+                bool added = manager.AddDevice(device);
+
+                Console.WriteLine(added
+                    ? "Device added successfully."
+                    : "Device ID or IP address already exists.");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
             break;
         case "2":
             Console.WriteLine("View devices selected.");
