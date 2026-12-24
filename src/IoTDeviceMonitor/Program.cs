@@ -119,7 +119,23 @@ while (true)
 
             break;
         case "5":
-            Console.WriteLine("Sort selected.");
+            List<Device> sortedDevices = manager.SortDevicesByName();
+
+            if (sortedDevices.Count == 0)
+            {
+                Console.WriteLine("No devices available.");
+                break;
+            }
+
+            Console.WriteLine("Devices sorted by name:");
+
+            foreach (Device device in sortedDevices)
+            {
+                Console.WriteLine(
+                    $"{device.Id} | {device.Name} | " +
+                    $"{device.IpAddress} | {device.Status}");
+            }
+
             break;
         case "6":
             Console.WriteLine("Export report selected.");
