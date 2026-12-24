@@ -99,7 +99,24 @@ while (true)
 
             break;
         case "4":
-            Console.WriteLine("Search selected.");
+            Console.Write("Enter device ID or name: ");
+            string query = Console.ReadLine() ?? string.Empty;
+
+            List<Device> results = manager.SearchDevices(query);
+
+            if (results.Count == 0)
+            {
+                Console.WriteLine("No matching devices found.");
+                break;
+            }
+
+            foreach (Device device in results)
+            {
+                Console.WriteLine(
+                    $"{device.Id} | {device.Name} | " +
+                    $"{device.IpAddress} | {device.Status}");
+            }
+
             break;
         case "5":
             Console.WriteLine("Sort selected.");
