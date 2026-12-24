@@ -46,7 +46,19 @@ while (true)
 
             break;
         case "2":
-            Console.WriteLine("View devices selected.");
+            if (manager.Devices.Count == 0)
+            {
+                Console.WriteLine("No devices available.");
+                break;
+            }
+
+            foreach (Device device in manager.Devices)
+            {
+                Console.WriteLine(
+                    $"{device.Id} | {device.Name} | " +
+                    $"{device.IpAddress} | {device.Status}");
+            }
+
             break;
         case "3":
             Console.WriteLine("Update status selected.");
