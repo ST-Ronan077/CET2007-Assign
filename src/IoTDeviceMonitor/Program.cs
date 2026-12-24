@@ -138,7 +138,31 @@ while (true)
 
             break;
         case "6":
-            Console.WriteLine("Export report selected.");
+            if (manager.Devices.Count == 0)
+            {
+                Console.WriteLine("No devices available.");
+                break;
+            }
+
+            string reportPath = Path.Combine(
+                Environment.CurrentDirectory,
+                $"device-health-{Guid.NewGuid():N}.csv");
+
+            DeviceReportExporter exporter = new();
+
+            try
+            {
+                exporter.Export(reportPath, manager.Devices.ToList());
+
+                Console.WriteLine("Report exported successfully.");
+                Console.WriteLine($"File location: {reportPath}");
+            }
+            catch (Exception ex) when (
+                ex is IOException or UnauthorizedAccessException)
+            {
+                Console.WriteLine($"Export failed: {ex.Message}");
+            }
+
             break;
         case "0":
             return;
