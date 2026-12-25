@@ -27,6 +27,19 @@ catch (Exception ex) when (
     return;
 }
 
+void SaveDevices()
+{
+    try
+    {
+        storage.Save(dataPath, manager.Devices.ToList());
+    }
+    catch (Exception ex) when (
+        ex is IOException or UnauthorizedAccessException or JsonException)
+    {
+        Console.WriteLine($"Could not save devices: {ex.Message}");
+    }
+}
+
 while (true)
 {
     Console.WriteLine();
@@ -60,9 +73,15 @@ while (true)
 
                 bool added = manager.AddDevice(device);
 
-                Console.WriteLine(added
-                    ? "Device added successfully."
-                    : "Device ID or IP address already exists.");
+                if (added)
+                {
+                    Console.WriteLine("Device added successfully.");
+                    SaveDevices();
+                }
+                else
+                {
+                    Console.WriteLine("Device ID or IP address already exists.");
+                }
             }
             catch (ArgumentException ex)
             {
