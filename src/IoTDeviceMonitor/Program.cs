@@ -140,6 +140,10 @@ while (true)
                     Console.WriteLine("Invalid status.");
                     break;
             }
+            if (statusChoice is "1" or "2" or "3")
+            {
+                SaveDevices();
+            }
 
             break;
         case "4":
