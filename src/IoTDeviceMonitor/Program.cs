@@ -1,6 +1,31 @@
 ﻿using IoTDeviceMonitor;
+using System.Text.Json;
 
 DeviceManager manager = new();
+DeviceStorage storage = new();
+
+string dataPath = Path.Combine(
+    Environment.CurrentDirectory, "devices.json");
+
+try
+{
+    List<Device> savedDevices = storage.Load(dataPath);
+
+    foreach (Device device in savedDevices)
+    {
+        if (!manager.AddDevice(device))
+        {
+            Console.WriteLine("Duplicate device found in JSON.");
+            return;
+        }
+    }
+}
+catch (Exception ex) when (
+    ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException)
+{
+    Console.WriteLine($"Could not load device data: {ex.Message}");
+    return;
+}
 
 while (true)
 {
