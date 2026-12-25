@@ -28,4 +28,17 @@ public class DeviceManagerTests
         Assert.False(manager.AddDevice(duplicate));
         Assert.Single(manager.Devices);
     }
+    [Fact]
+    public void SearchDevices_NameMatch_ReturnsMatchingDevice()
+    {
+        DeviceManager manager = new();
+
+        manager.AddDevice(new Device("D001", "Sensor A", "192.0.2.10"));
+        manager.AddDevice(new Device("D002", "Sensor B", "192.0.2.11"));
+
+        List<Device> results = manager.SearchDevices("sensor a");
+
+        Assert.Single(results);
+        Assert.Equal("D001", results[0].Id);
+    }
 }
