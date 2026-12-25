@@ -8,6 +8,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IoTDeviceMonitor", "src\IoTDeviceMonitor\IoTDeviceMonitor.csproj", "{19D3CC3F-C307-4A4F-B003-2F9D76A3284D}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+	ProjectSection(SolutionItems) = preProject
+		DeviceTests.cs = DeviceTests.cs
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IoTDeviceMonitor.Tests", "tests\IoTDeviceMonitor.Tests\IoTDeviceMonitor.Tests.csproj", "{2F1BA7A5-F625-49A1-AF85-F5C253D5491A}"
 EndProject
@@ -52,5 +55,8 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{19D3CC3F-C307-4A4F-B003-2F9D76A3284D} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{2F1BA7A5-F625-49A1-AF85-F5C253D5491A} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {05E6A7E8-C8CC-4CEB-9AB6-B52EBD3A0023}
 	EndGlobalSection
 EndGlobal
