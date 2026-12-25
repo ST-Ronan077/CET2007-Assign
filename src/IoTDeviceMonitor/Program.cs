@@ -161,6 +161,9 @@ while (true)
             if (statusChoice is "1" or "2" or "3")
             {
                 SaveDevices();
+
+                LogActivity(
+                    $"Device {foundDevice.Id} status changed to {foundDevice.Status}");
             }
 
             break;
