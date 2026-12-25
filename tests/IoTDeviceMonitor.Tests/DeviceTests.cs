@@ -28,4 +28,10 @@ public class DeviceTests
         Assert.Equal(device.Id, restored.Id);
         Assert.Equal(DeviceStatus.Online, restored.Status);
     }
+    [Fact]
+    public void Constructor_InvalidIp_ThrowsArgumentException()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            new Device("D001", "Sensor A", "invalid-ip"));
+    }
 }
