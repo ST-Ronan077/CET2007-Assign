@@ -1,0 +1,22 @@
+[
+  {
+    "Id": "D001",
+    "Name": "Sensor A",
+    "IpAddress": "192.0.2.10",
+    "Status": 0
+  },
+  {
+    "Id": "D002",
+    "Name": "Sensor B",
+    "IpAddress": "192.0.2.11",
+    "Status": 1
+  },
+  {
+    "Id": "D003",
+    "Name": "Sensor C",
+    "IpAddress": "192.0.2.12",
+    "Status": 2
+  }
+]{
+
+}
