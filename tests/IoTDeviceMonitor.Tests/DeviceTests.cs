@@ -13,4 +13,19 @@ public class DeviceTests
 
         Assert.Equal(DeviceStatus.Online, device.Status);
     }
+    [Fact]
+    public void Device_JsonRoundTrip_PreservesStatus()
+    {
+        Device device = new("D001", "Sensor A", "192.0.2.10");
+        device.UpdateStatus(DeviceStatus.Online);
+
+        string json = System.Text.Json.JsonSerializer.Serialize(device);
+
+        Device? restored =
+            System.Text.Json.JsonSerializer.Deserialize<Device>(json);
+
+        Assert.NotNull(restored);
+        Assert.Equal(device.Id, restored.Id);
+        Assert.Equal(DeviceStatus.Online, restored.Status);
+    }
 }
