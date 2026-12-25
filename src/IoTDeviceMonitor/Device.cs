@@ -1,4 +1,6 @@
-﻿namespace IoTDeviceMonitor;
+﻿using System.Net;
+
+namespace IoTDeviceMonitor;
 
 public class Device
 {
@@ -14,9 +16,14 @@ public class Device
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         ArgumentException.ThrowIfNullOrWhiteSpace(ipAddress);
 
+        if (!IPAddress.TryParse(ipAddress.Trim(), out IPAddress? address))
+        {
+            throw new ArgumentException("Invalid IP address.", nameof(ipAddress));
+        }
+
         Id = id.Trim();
         Name = name.Trim();
-        IpAddress = ipAddress.Trim();
+        IpAddress = address.ToString();
 
         UpdateStatus(status);
     }
