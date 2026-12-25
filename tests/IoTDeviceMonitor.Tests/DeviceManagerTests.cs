@@ -41,4 +41,17 @@ public class DeviceManagerTests
         Assert.Single(results);
         Assert.Equal("D001", results[0].Id);
     }
+    [Fact]
+    public void SortDevicesByName_UnsortedDevices_ReturnsAlphabeticalOrder()
+    {
+        DeviceManager manager = new();
+
+        manager.AddDevice(new Device("D002", "Sensor Z", "192.0.2.11"));
+        manager.AddDevice(new Device("D001", "Sensor A", "192.0.2.10"));
+
+        List<Device> sorted = manager.SortDevicesByName();
+
+        Assert.Equal("Sensor A", sorted[0].Name);
+        Assert.Equal("Sensor Z", sorted[1].Name);
+    }
 }
