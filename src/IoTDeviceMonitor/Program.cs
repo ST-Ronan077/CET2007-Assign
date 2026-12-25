@@ -4,6 +4,9 @@ using System.Text.Json;
 DeviceManager manager = new();
 DeviceStorage storage = new();
 
+ActivityLogger logger = new(
+    Path.Combine(Environment.CurrentDirectory, "activity-log.txt"));
+
 string dataPath = Path.Combine(
     Environment.CurrentDirectory, "devices.json");
 
@@ -25,6 +28,19 @@ catch (Exception ex) when (
 {
     Console.WriteLine($"Could not load device data: {ex.Message}");
     return;
+}
+
+void LogActivity(string message)
+{
+    try
+    {
+        logger.Log(message);
+    }
+    catch (Exception ex) when (
+        ex is IOException or UnauthorizedAccessException)
+    {
+        Console.WriteLine($"Could not write log: {ex.Message}");
+    }
 }
 
 void SaveDevices()
@@ -77,6 +93,8 @@ while (true)
                 {
                     Console.WriteLine("Device added successfully.");
                     SaveDevices();
+
+                    LogActivity($"Device added: {device.Id}");
                 }
                 else
                 {
