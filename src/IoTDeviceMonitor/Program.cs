@@ -188,15 +188,30 @@ while (true)
 
             break;
         case "5":
-            List<Device> sortedDevices = manager.SortDevicesByName();
+            Console.WriteLine("1. Sort by name");
+            Console.WriteLine("2. Sort by ID");
+            Console.Write("Choose sorting method: ");
+
+            IDeviceSorter? sorter = Console.ReadLine() switch
+            {
+                "1" => new NameDeviceSorter(),
+                "2" => new IdDeviceSorter(),
+                _ => null
+            };
+
+            if (sorter is null)
+            {
+                Console.WriteLine("Invalid sorting method.");
+                break;
+            }
+
+            List<Device> sortedDevices = manager.SortDevices(sorter);
 
             if (sortedDevices.Count == 0)
             {
                 Console.WriteLine("No devices available.");
                 break;
             }
-
-            Console.WriteLine("Devices sorted by name:");
 
             foreach (Device device in sortedDevices)
             {
