@@ -43,26 +43,15 @@ public class DeviceManager
         return results;
     }
 
+    public List<Device> SortDevices(IDeviceSorter sorter)
+    {
+        ArgumentNullException.ThrowIfNull(sorter);
+
+        return sorter.Sort(new List<Device>(devices));
+    }
+
     public List<Device> SortDevicesByName()
     {
-        List<Device> sorted = new(devices);
-
-        for (int i = 0; i < sorted.Count - 1; i++)
-        {
-            int smallest = i;
-
-            for (int j = i + 1; j < sorted.Count; j++)
-            {
-                if (string.Compare(sorted[j].Name, sorted[smallest].Name,
-                    StringComparison.OrdinalIgnoreCase) < 0)
-                {
-                    smallest = j;
-                }
-            }
-
-            (sorted[i], sorted[smallest]) = (sorted[smallest], sorted[i]);
-        }
-
-        return sorted;
+        return SortDevices(new NameDeviceSorter());
     }
 }
