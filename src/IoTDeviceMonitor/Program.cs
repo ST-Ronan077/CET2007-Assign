@@ -33,31 +33,31 @@ catch (Exception ex) when (
     return;
 }
 
-void LogActivity(string message)
-{
-    try
-    {
-        logger.Log(message);
-    }
-    catch (Exception ex) when (
-        ex is IOException or UnauthorizedAccessException)
-    {
-        Console.WriteLine($"Could not write log: {ex.Message}");
-    }
-}
+//void LogActivity(string message)
+//{
+//    try
+//    {
+//        logger.Log(message);
+//    }
+//    catch (Exception ex) when (
+//        ex is IOException or UnauthorizedAccessException)
+//    {
+//        Console.WriteLine($"Could not write log: {ex.Message}");
+//    }
+//}
 
-void SaveDevices()
-{
-    try
-    {
-        storage.Save(dataPath, manager.Devices.ToList());
-    }
-    catch (Exception ex) when (
-        ex is IOException or UnauthorizedAccessException or JsonException)
-    {
-        Console.WriteLine($"Could not save devices: {ex.Message}");
-    }
-}
+//void SaveDevices()
+//{
+//    try
+//    {
+//        storage.Save(dataPath, manager.Devices.ToList());
+//    }
+//    catch (Exception ex) when (
+//        ex is IOException or UnauthorizedAccessException or JsonException)
+//    {
+//        Console.WriteLine($"Could not save devices: {ex.Message}");
+//    }
+//}
 
 while (true)
 {
@@ -144,29 +144,33 @@ while (true)
             Console.WriteLine("3. Maintenance");
             Console.Write("Choose status: ");
 
-            string? statusChoice = Console.ReadLine();
-
-            switch (statusChoice)
+            DeviceStatus? status = Console.ReadLine() switch
             {
-                case "1":
-                    foundDevice.UpdateStatus(DeviceStatus.Online);
-                    break;
-                case "2":
-                    foundDevice.UpdateStatus(DeviceStatus.Offline);
-                    break;
-                case "3":
-                    foundDevice.UpdateStatus(DeviceStatus.Maintenance);
-                    break;
-                default:
-                    Console.WriteLine("Invalid status.");
-                    break;
+                "1" => DeviceStatus.Online,
+                "2" => DeviceStatus.Offline,
+                "3" => DeviceStatus.Maintenance,
+                _ => null
+            };
+
+            if (status is null)
+            {
+                Console.WriteLine("Invalid status.");
+                break;
             }
-            if (statusChoice is "1" or "2" or "3")
-            {
-                SaveDevices();
 
-                LogActivity(
-                    $"Device {foundDevice.Id} status changed to {foundDevice.Status}");
+            try
+            {
+                facade.UpdateStatus(foundDevice, status.Value, out string? warning);
+
+                Console.WriteLine("Status updated successfully.");
+
+                if (warning is not null)
+                    Console.WriteLine(warning);
+            }
+            catch (Exception ex) when (
+                ex is IOException or UnauthorizedAccessException or JsonException)
+            {
+                Console.WriteLine($"Could not save status: {ex.Message}");
             }
 
             break;
