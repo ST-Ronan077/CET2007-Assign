@@ -1,4 +1,4 @@
-# IoT Device Monitor — Class Diagram
+# IoT Device Monitor - Class Diagram
 
 ```mermaid
 classDiagram

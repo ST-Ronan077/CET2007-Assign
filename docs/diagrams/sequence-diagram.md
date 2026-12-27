@@ -1,4 +1,4 @@
-# Add Device — Sequence Diagram
+# Add Device - Sequence Diagram
 
 ```mermaid
 sequenceDiagram
