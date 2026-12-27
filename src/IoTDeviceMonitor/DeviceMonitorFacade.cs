@@ -48,4 +48,36 @@ public class DeviceMonitorFacade
 
         return true;
     }
+
+    public void UpdateStatus(
+    Device device,
+    DeviceStatus status,
+    out string? warning)
+    {
+        warning = null;
+
+        DeviceStatus previousStatus = device.Status;
+        device.UpdateStatus(status);
+
+        try
+        {
+            storage.Save(dataPath, manager.Devices.ToList());
+        }
+        catch
+        {
+            device.UpdateStatus(previousStatus);
+            throw;
+        }
+
+        try
+        {
+            logger.Log($"Device {device.Id} status changed to {status}");
+        }
+        catch (Exception ex) when (
+            ex is IOException or UnauthorizedAccessException)
+        {
+            warning = $"Status saved, but logging failed: {ex.Message}";
+        }
+    }
+
 }
