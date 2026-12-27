@@ -33,32 +33,6 @@ catch (Exception ex) when (
     return;
 }
 
-//void LogActivity(string message)
-//{
-//    try
-//    {
-//        logger.Log(message);
-//    }
-//    catch (Exception ex) when (
-//        ex is IOException or UnauthorizedAccessException)
-//    {
-//        Console.WriteLine($"Could not write log: {ex.Message}");
-//    }
-//}
-
-//void SaveDevices()
-//{
-//    try
-//    {
-//        storage.Save(dataPath, manager.Devices.ToList());
-//    }
-//    catch (Exception ex) when (
-//        ex is IOException or UnauthorizedAccessException or JsonException)
-//    {
-//        Console.WriteLine($"Could not save devices: {ex.Message}");
-//    }
-//}
-
 while (true)
 {
     Console.WriteLine();
