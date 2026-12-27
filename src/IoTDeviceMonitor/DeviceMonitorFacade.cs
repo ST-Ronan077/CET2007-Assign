@@ -24,7 +24,16 @@ public class DeviceMonitorFacade
         if (!manager.AddDevice(device))
             return false;
 
-        storage.Save(dataPath, manager.Devices.ToList());
+        try
+        {
+            storage.Save(dataPath, manager.Devices.ToList());
+        }
+        catch
+        {
+            manager.RemoveDevice(device);
+            throw;
+        }
+
         logger.Log($"Device added: {device.Id}");
 
         return true;

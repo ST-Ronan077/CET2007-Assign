@@ -54,4 +54,10 @@ public class DeviceManager
     {
         return SortDevices(new NameDeviceSorter());
     }
+
+    internal void RemoveDevice(Device device)
+    {
+        devices.Remove(device);
+    }
+
 }
