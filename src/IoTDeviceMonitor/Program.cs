@@ -10,6 +10,9 @@ ActivityLogger logger = new(
 string dataPath = Path.Combine(
     Environment.CurrentDirectory, "devices.json");
 
+DeviceMonitorFacade facade = new(
+    manager, storage, logger, dataPath);
+
 try
 {
     List<Device> savedDevices = storage.Load(dataPath);
@@ -87,23 +90,18 @@ while (true)
             {
                 Device device = new(id, name, ipAddress);
 
-                bool added = manager.AddDevice(device);
+                bool added = facade.AddDevice(device);
 
-                if (added)
-                {
-                    Console.WriteLine("Device added successfully.");
-                    SaveDevices();
-
-                    LogActivity($"Device added: {device.Id}");
-                }
-                else
-                {
-                    Console.WriteLine("Device ID or IP address already exists.");
-                }
+                Console.WriteLine(added
+                    ? "Device added successfully."
+                    : "Device ID or IP address already exists.");
             }
-            catch (ArgumentException ex)
+            catch (Exception ex) when (
+                ex is ArgumentException or IOException
+                    or UnauthorizedAccessException or JsonException)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine(
+                    $"Could not complete the operation: {ex.Message}");
             }
 
             break;
