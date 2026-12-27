@@ -19,8 +19,10 @@ public class DeviceMonitorFacade
         this.dataPath = dataPath;
     }
 
-    public bool AddDevice(Device device)
+    public bool AddDevice(Device device, out string? warning)
     {
+        warning = null;
+
         if (!manager.AddDevice(device))
             return false;
 
@@ -34,7 +36,15 @@ public class DeviceMonitorFacade
             throw;
         }
 
-        logger.Log($"Device added: {device.Id}");
+        try
+        {
+            logger.Log($"Device added: {device.Id}");
+        }
+        catch (Exception ex) when (
+            ex is IOException or UnauthorizedAccessException)
+        {
+            warning = $"Device saved, but logging failed: {ex.Message}";
+        }
 
         return true;
     }

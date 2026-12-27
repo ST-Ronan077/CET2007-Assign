@@ -90,11 +90,16 @@ while (true)
             {
                 Device device = new(id, name, ipAddress);
 
-                bool added = facade.AddDevice(device);
+                bool added = facade.AddDevice(device, out string? warning);
 
                 Console.WriteLine(added
                     ? "Device added successfully."
                     : "Device ID or IP address already exists.");
+
+                if (warning is not null)
+                {
+                    Console.WriteLine(warning);
+                }
             }
             catch (Exception ex) when (
                 ex is ArgumentException or IOException
