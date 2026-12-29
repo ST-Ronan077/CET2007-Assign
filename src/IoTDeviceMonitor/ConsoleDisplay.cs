@@ -37,6 +37,7 @@ public static class ConsoleDisplay
         WriteLine(Divider, ConsoleColor.DarkCyan);
 
         foreach (Device device in devices)
+
         {
             Console.Write($"{device.Id,-10} {device.Name,-20} {device.IpAddress,-39} ");
             ConsoleColor color = device.Status switch
@@ -46,6 +47,10 @@ public static class ConsoleDisplay
                 _ => ConsoleColor.Yellow
             };
             WriteLine(device.Status.ToString(), color);
+            if (device is SensorDevice sensor)
+            {
+                Console.WriteLine($"  Measurement unit: {sensor.MeasurementUnit}");
+            }
         }
     }
 
