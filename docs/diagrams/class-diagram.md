@@ -10,6 +10,10 @@ classDiagram
         +UpdateStatus(DeviceStatus status) void
     }
 
+    class SensorDevice {
+        +string MeasurementUnit
+    }
+
     class DeviceStatus {
         <<enumeration>>
         Online
@@ -73,4 +77,5 @@ classDiagram
 
     DeviceStorage ..> Device : serializes
     DeviceReportExporter ..> Device : summarises
+        Device <|-- SensorDevice
 ```
