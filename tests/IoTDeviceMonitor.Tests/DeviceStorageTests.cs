@@ -68,4 +68,38 @@ public class DeviceStorageTests
             File.Delete(path);
         }
     }
+    [Fact]
+    public void Load_LegacyDeviceJson_ReturnsDevice()
+    {
+        DeviceStorage storage = new();
+        string path = Path.GetTempFileName();
+
+        try
+        {
+            string json = """
+        [
+            {
+                "Id": "D001",
+                "Name": "Sensor A",
+                "IpAddress": "192.0.2.10",
+                "Status": 0
+            }
+        ]
+        """;
+
+            File.WriteAllText(path, json);
+
+            List<Device> devices = storage.Load(path);
+
+            Device device = Assert.Single(devices);
+
+            Assert.IsType<Device>(device);
+            Assert.Equal("D001", device.Id);
+            Assert.Equal(DeviceStatus.Online, device.Status);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
 }
