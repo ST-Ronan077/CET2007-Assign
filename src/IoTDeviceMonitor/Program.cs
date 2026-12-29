@@ -53,7 +53,27 @@ while (true)
 
             try
             {
-                Device device = new(id, name, ipAddress);
+                Console.Write("Device type (1 = Standard, 2 = Sensor): ");
+                string? deviceType = Console.ReadLine();
+
+                Device device;
+
+                if (deviceType == "2")
+                {
+                    Console.Write("Measurement unit (e.g. °C): ");
+                    string unit = Console.ReadLine() ?? string.Empty;
+
+                    device = new SensorDevice(id, name, ipAddress, unit);
+                }
+                else if (deviceType == "1")
+                {
+                    device = new Device(id, name, ipAddress);
+                }
+                else
+                {
+                    Console.WriteLine("Invalid device type.");
+                    break;
+                }
 
                 bool added = facade.AddDevice(device, out string? warning);
 

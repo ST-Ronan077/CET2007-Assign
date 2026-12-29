@@ -1,7 +1,10 @@
 ﻿using System.Net;
+using System.Text.Json.Serialization;
 
 namespace IoTDeviceMonitor;
 
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$deviceType")]
+[JsonDerivedType(typeof(SensorDevice), "sensor")]
 public class Device
 {
     public string Id { get; }
