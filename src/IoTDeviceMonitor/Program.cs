@@ -35,16 +35,7 @@ catch (Exception ex) when (
 
 while (true)
 {
-    Console.WriteLine();
-    Console.WriteLine("=== IoT Device Monitor ===");
-    Console.WriteLine("1. Add device");
-    Console.WriteLine("2. View devices");
-    Console.WriteLine("3. Update status");
-    Console.WriteLine("4. Search devices");
-    Console.WriteLine("5. Sort devices");
-    Console.WriteLine("6. Export report");
-    Console.WriteLine("0. Exit");
-    Console.Write("Choose an option: ");
+    ConsoleDisplay.ShowDashboard(manager.Devices);
 
     string? choice = Console.ReadLine();
 
@@ -91,12 +82,7 @@ while (true)
                 break;
             }
 
-            foreach (Device device in manager.Devices)
-            {
-                Console.WriteLine(
-                    $"{device.Id} | {device.Name} | " +
-                    $"{device.IpAddress} | {device.Status}");
-            }
+            ConsoleDisplay.ShowDevices(manager.Devices);
 
             break;
         case "3":
@@ -160,12 +146,7 @@ while (true)
                 break;
             }
 
-            foreach (Device device in results)
-            {
-                Console.WriteLine(
-                    $"{device.Id} | {device.Name} | " +
-                    $"{device.IpAddress} | {device.Status}");
-            }
+            ConsoleDisplay.ShowDevices(results);
 
             break;
         case "5":
@@ -194,12 +175,7 @@ while (true)
                 break;
             }
 
-            foreach (Device device in sortedDevices)
-            {
-                Console.WriteLine(
-                    $"{device.Id} | {device.Name} | " +
-                    $"{device.IpAddress} | {device.Status}");
-            }
+            ConsoleDisplay.ShowDevices(sortedDevices);
 
             break;
         case "6":
