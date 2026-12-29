@@ -3,6 +3,8 @@
 **/obj/
 *.user
 *.suo
+docs/~WRL*.tmp
+docs/~$*.docx
 *.pdf
 
 devices.json
