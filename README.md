@@ -12,6 +12,8 @@ A C# console application for managing IoT device records.
 - Record activity in TXT logs
 - Export health summaries as CSV
 - Run automated unit tests
+- Users can add sensors with measurement units.
+- Sensor details are saved in JSON and displayed when viewing devices.
 
 ## Requirements
 
