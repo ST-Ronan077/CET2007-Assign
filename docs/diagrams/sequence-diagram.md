@@ -9,8 +9,8 @@ sequenceDiagram
     participant S as DeviceStorage
     participant L as ActivityLogger
 
-    User->>P: Enter device details
-    P->>P: Create and validate Device
+   User->>P: Enter device details and select type
+P->>P: Create and validate Device or SensorDevice
     P->>F: AddDevice(device, out warning)
     F->>M: AddDevice(device)
     M-->>F: Added or duplicate
