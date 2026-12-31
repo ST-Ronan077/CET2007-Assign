@@ -29,7 +29,7 @@ public class DeviceStorageTests
 
         try
         {
-            File.WriteAllText(path, "{ invalid json");
+            File.WriteAllText(path, "[]{}");
 
             Assert.Throws<JsonException>(() => storage.Load(path));
         }
